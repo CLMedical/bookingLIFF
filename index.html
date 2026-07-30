@@ -1,272 +1,400 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="th">
 
 <head>
     <base target="_top">
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ระบบนัดหมาย คลินิกนายแพทย์เฉลิมรัตน์</title>
 
     <!-- Google Fonts - Prompt -->
-    <link href='https://fonts.googleapis.com/css?family=Prompt' rel='stylesheet' type='text/css'>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5.3.3 CSS & Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Flatpickr CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/themes/airbnb.css">
 
     <!-- Animate.css -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
-    
-    <!-- jQuery -->
-    <script src="https://code.jquery.com/jquery-3.1.0.js"></script>
-    
-    <!-- Custom CSS -->
-    <link href="style.css" rel="stylesheet" type="text/css" />
 
-    <!-- Bootstrap 5.3.3 CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6" crossorigin="anonymous" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.5.3/dist/css/bootstrap.min.css"
-		integrity="sha384-TX8t27EcRE3e/ihU7zmQxVncDAy5uIKz4rEkgIXeMed4M0jlfIDPvg6uqKI2xXr2" crossorigin="anonymous">
-    <script src="https://kit.fontawesome.com/6a972cf3a7.js" crossorigin="anonymous"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400&display=swap" rel="stylesheet">
-    <!-- flatpickr CSS -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
-<!-- Optional: Theme (เลือกได้) -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/themes/material_red.css"> 
-
-
-    
-    <title>นัดพบแพทย์</title>
-    
     <!-- jQuery 3.6.0 -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"
-        integrity="sha512-894YE6QWD5I59HgZOGReFYm4dnWc1Qt5NtvYSaNcOP+u1T9qYdvdihz0PPSiiqn/+/3e7Jo4EaG7TubfWGUrMQ=="
-        crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
 
-    <!-- LIFF SDK -->
+    <!-- LIFF SDK & SweetAlert2 -->
     <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
-    <!-- SweetAlert2 -->
-    <script src="//cdn.jsdelivr.net/npm/sweetalert2@10"></script>
-
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha384-y4X+22IQP7bL9c8A7d9Z71RPB5N2e9p5P8Z/TrAGTkx+F7cO8wMB0n6/z7cE5Q/zRt6ILBz82kFyOZfF7mrhYA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-
-    <!-- Bootstrap 5.3.3 CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    
-    <!-- Internal CSS for Font Family -->
     <style>
+        :root {
+            --primary: #0284c7;
+            --primary-dark: #0369a1;
+            --accent: #10b981;
+            --bg-gradient: linear-gradient(135deg, #e0f2fe 0%, #f0fdf4 100%);
+            --card-shadow: 0 15px 30px -10px rgba(2, 132, 199, 0.1);
+            --text-dark: #0f172a;
+            --text-muted: #64748b;
+        }
+
         body {
             font-family: 'Prompt', sans-serif;
-            background-color: #d4edda; /* เพิ่มสีพื้นหลังเขียวอ่อน */
+            background: var(--bg-gradient);
+            color: var(--text-dark);
+            min-height: 100vh;
+            padding-bottom: 2rem;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .brand-header {
+            text-align: center;
+            margin-top: 0.5rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .brand-header h4 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #0369a1;
+            line-height: 1.4;
+        }
+
+        .booking-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            padding: 1.4rem;
+        }
+
+        /* Profile LINE Card */
+        .user-welcome-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 0.6rem 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 1.2rem;
+        }
+
+        .avatar-img {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            object-fit: cover;
+            box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px #06c755;
+        }
+
+        .form-label {
+            font-weight: 500;
+            color: #334155;
+            font-size: 0.88rem;
+            margin-bottom: 0.35rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .form-label i {
+            color: var(--primary);
+        }
+
+        .form-control {
+            border-radius: 12px;
+            padding: 0.65rem 0.85rem;
+            border: 1.5px solid #e2e8f0;
+            background-color: #f8fafc;
+            font-size: 0.92rem;
+            transition: all 0.25s ease;
+        }
+
+        .form-control:focus {
+            background-color: #ffffff;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.12);
+        }
+
+        /* Time Slots Chips */
+        .time-slots-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(75px, 1fr));
+            gap: 8px;
+            max-height: 150px;
+            overflow-y: auto;
+            padding: 2px;
+        }
+
+        .time-chip {
+            border: 1.5px solid #e2e8f0;
+            background: #f8fafc;
+            border-radius: 10px;
+            padding: 7px 4px;
+            text-align: center;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-dark);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            user-select: none;
+        }
+
+        .time-chip:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .time-chip.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);
+        }
+
+        /* Checkbox UI */
+        .custom-checkbox {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 0.65rem 0.9rem;
+            border: 1px solid #e2e8f0;
+        }
+
+        /* Submit Button */
+        .btn-submit {
+            background: linear-gradient(135deg, #0284c7, #0369a1);
+            border: none;
+            border-radius: 14px;
+            padding: 0.8rem;
+            font-weight: 600;
+            font-size: 1rem;
+            box-shadow: 0 8px 20px rgba(2, 132, 199, 0.25);
+            transition: all 0.3s ease;
+        }
+
+        .btn-submit:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(2, 132, 199, 0.35);
+        }
+
+        .btn-submit:disabled {
+            background: #cbd5e1;
+            box-shadow: none;
         }
     </style>
 </head>
 
 <body oncontextmenu="return false">
-    <div class="mt-4 text-center">
-        <div class="justify-content-center align-items-center">
-            <!-- -------- ตัวเลขนับถอยหลัง ------ -->
-            <!-- <div id="timer"></div> -->
-            <h1 class="text-center" style="color: darkgreen;"> <i class="bi bi-hospital"></i>  ระบบจองคิว <br> คลินิกนายแพทย์เฉลิมรัตน์</h1>
-           
-            <!-- -------- ข้อความแจ้งเตือนด้านล่างของตัวนับ ------ -->
-            <!--<div class="mt-1 text-center text-light" id="msgStatus"></div>-->
+
+    <div class="container py-2">
+        <!-- Header Section (กระชับพื้นที่) -->
+        <div class="brand-header animate__animated animate__fadeInDown">
+            <h4 class="m-0">ระบบนัดหมาย คลินิกนายแพทย์เฉลิมรัตน์</h4>
         </div>
-    </div>
-    <!-- <section id="cover" style="display:none;"> -->
-    <div id="loginPage" style="display:block;">
-        <div id="login-form" class="container-sm fade-in-page mt-4 card-form" style="max-width: 25rem; display:block;">
-            <div class="container py-1">
-                <div class="form-group mt-3">
-                    <form id="loginForm" class="was-validated" autocomplete="off" name="google-sheet">
-                        <div class="container">
-                        </div>
-                        <div class="form-row">
-                            <div class="form-group col-md-12 center">
-                                <div class="form-row">
-                                    <div class="form-group col-md-12">
-                                        <center>
-                                            <img id="picURL" class="avatar" alt="profile" width="50" height="50"><br>
-                                        </center>
-                                        <div class="mb-3 mt-3">
-                                            <label for="uname" class="form-label">Line-ID</label>
-                                            <input type="text" class="form-control" name="UName" id="uname" readonly>
-                                            <input id="uid" class="form-control" name="Uid" style="display:none;">
-                                            <img id="upic" name="Upic" width="25%">
-                                        </div>
-                                    </div>
-                                    <div class="form-group col-md-12">
-                                        <label for="number1"> <i class="bi bi-person-lines-fill"></i> ชื่อ</label>
-                                        <input type="text" class="form-control" placeholder="ชื่อ" id="number1" name="number1" required>
-                                    </div>
-                                    <div class="form-group col-md-12">
-                                        <label for="number2"> <i class="bi bi-person-lines-fill"></i> นามสกุล</label>
-                                        <input type="text" class="form-control" placeholder="นามสกุล" id="number2" name="number2" required>
-                                    </div>
-                                    <div class="form-group col-md-12">
-                                        <label for="tel"><i class="bi bi-telephone-fill"></i> เบอร์โทรติดต่อ</label>
-                                        <input type="tel" class="form-control" pattern="[0-9]{10}"
-                                            oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*?)\..*/g, '$1');"
-                                            placeholder="ระบุเบอร์โทรศัพท์" id="tel" name="tel" maxlength="10"
-                                            minlength="10" required>
-                                    </div>
-                                    <div class="form-group col-md-12">
-                                        <label for="number4"><i class="bi bi-chat-left-dots-fill"></i> อาการ</label>
-                                        <input type="text" class="form-control" placeholder="อาการ" id="number4" name="number4" required>
-                                    </div>
-                                    <div class="form-group col-md-12">
-                                        <label for="number5"><i class="bi bi-calendar-plus-fill"></i> วันที่ต้องการนัด</label>
-                                        <input type="date" class="form-control" placeholder="กรุณาเลือกวันที่" id="number5" name="number5" required>
-                                    </div>
-                                  <div class="form-group col-md-12">
-  										<label for="number6"><i class="bi bi-clock-fill"></i> เวลา</label>
-  										<select class="form-control" id="number6" name="number6" required>
-    									<option value="" disabled selected>เลือกเวลา</option>
-  										</select>
-										</div>
-                                    <div class="form-check mb-3">
-                                        <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
-                                        <input type="checkbox" class="form-check-input" name='visto' id='visto' value='' required>
-                                        <label class="form-check-label" for="visto">ข้อมูลถูกต้อง</label>
-                                        <div class="invalid-feedback">กรุณาทำเครื่องหมายในช่องสี่เหลี่ยม</div>
-                                    </div>
-                                    <button type="button" name="submit" id="submit" class="btn btn-primary bd-indigo-500 btn-block text-white">
-                                        <i class="fa-regular fa-floppy-disk"></i> กดส่งข้อมูล
-                                    </button>
-                                    <button type="submit" id="confirmSubmit" style="display:none;"></button>
-                                </div>
-                            </div>
-                        </div>
-                    </form>
+
+        <!-- Main Form Card -->
+        <div id="loginPage">
+            <div id="login-form" class="container-sm booking-card animate__animated animate__fadeInUp" style="max-width: 28rem;">
+                
+                <!-- Welcome Profile Bar -->
+                <div class="user-welcome-box">
+                    <img id="picURL" class="avatar-img" src="https://via.placeholder.com/44" alt="Profile">
+                    <div class="overflow-hidden">
+                        <div class="small text-muted" style="font-size: 0.72rem;">ยินดีต้อนรับคุณ</div>
+                        <input type="text" class="form-control-plaintext p-0 fw-bold text-dark text-truncate" id="uname" name="UName" readonly style="font-size: 0.9rem;" value="กำลังโหลดข้อมูล...">
+                    </div>
                 </div>
+
+                <form id="loginForm" autocomplete="off" name="google-sheet">
+                    <input id="uid" type="hidden" name="Uid">
+                    <input id="upic" type="hidden" name="Upic">
+
+                    <!-- Name Row -->
+                    <div class="row g-2 mb-3">
+                        <div class="col-6">
+                            <label for="number1" class="form-label"><i class="bi bi-person"></i> ชื่อ</label>
+                            <input type="text" class="form-control" placeholder="ระบุชื่อ" id="number1" name="number1" required>
+                        </div>
+                        <div class="col-6">
+                            <label for="number2" class="form-label"><i class="bi bi-person"></i> นามสกุล</label>
+                            <input type="text" class="form-control" placeholder="ระบุนามสกุล" id="number2" name="number2" required>
+                        </div>
+                    </div>
+
+                    <!-- Tel -->
+                    <div class="mb-3">
+                        <label for="tel" class="form-label"><i class="bi bi-telephone"></i> เบอร์โทรติดต่อ</label>
+                        <input type="tel" class="form-control" pattern="[0-9]{10}"
+                            oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*?)\..*/g, '$1');"
+                            placeholder="กรอกเบอร์มือถือ 10 หลัก" id="tel" name="tel" maxlength="10" minlength="10" required>
+                    </div>
+
+                    <!-- Symptom -->
+                    <div class="mb-3">
+                        <label for="number4" class="form-label"><i class="bi bi-activity"></i> อาการเบื้องต้น</label>
+                        <input type="text" class="form-control" placeholder="เช่น ปวดศีรษะ, มีไข้, ตรวจตามนัด" id="number4" name="number4" required>
+                    </div>
+
+                    <!-- Date Picker -->
+                    <div class="mb-3">
+                        <label for="number5" class="form-label"><i class="bi bi-calendar3"></i> เลือกวันที่นัดหมาย</label>
+                        <input type="text" class="form-control" placeholder="กดเพื่อเลือกวันที่" id="number5" name="number5" required readonly style="background-color: #f8fafc;">
+                    </div>
+
+                    <!-- Time Slot Chip Picker -->
+                    <div class="mb-3">
+                        <label class="form-label"><i class="bi bi-clock"></i> เลือกเวลานัดหมาย</label>
+                        <input type="hidden" id="number6" name="number6" required>
+                        <div id="timeSlotsArea" class="time-slots-container">
+                            <div class="text-muted small py-2 w-100 text-center">กรุณาเลือกวันที่นัดหมายก่อน</div>
+                        </div>
+                    </div>
+
+                    <!-- Confirmation Checkbox -->
+                    <div class="custom-checkbox mb-3 mt-2">
+                        <div class="form-check m-0 d-flex align-items-center gap-2">
+                            <input type="checkbox" class="form-check-input mt-0" name="visto" id="visto" required style="width: 1.1rem; height: 1.1rem;">
+                            <label class="form-check-label text-secondary small" for="visto">
+                                ยืนยันว่าข้อมูลถูกต้องครบถ้วน
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="button" id="submit" class="btn btn-primary btn-submit w-100 text-white">
+                        <i class="fa-regular fa-paper-plane me-2"></i> ยืนยันการจองคิว
+                    </button>
+                    <button type="submit" id="confirmSubmit" class="d-none"></button>
+                </form>
             </div>
         </div>
     </div>
 
-    <script type="text/javascript">
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
+    <script>
         window.onload = function () {
             initializeLiff("1654186914-ZP7PokBX");
         };
 
         function initializeLiff(myLiffId) {
-            liff
-                .init({
-                    liffId: myLiffId
-                })
-                .then(() => {
-                    getid();
-                })
-                .catch(err => { });
+            liff.init({ liffId: myLiffId })
+                .then(() => { getid(); })
+                .catch(err => console.error("LIFF Init Error: ", err));
         }
 
         function getid() {
             liff.getProfile().then(function (profile) {
-                const uid = profile.userId;
-                const uname = profile.displayName;
-                const upic = profile.pictureUrl;
-                document.getElementById("picURL").src = upic;  // แสดงรูป Profile ที่ดึงมา
-                document.getElementsByName("Uid")[0].value = uid;
-                document.getElementsByName("UName")[0].value = uname;
-                document.getElementsByName("Upic")[0].value = upic;
+                document.getElementById("picURL").src = profile.pictureUrl;
+                document.getElementById("uname").value = profile.displayName;
+                document.getElementById("uid").value = profile.userId;
+                document.getElementById("upic").value = profile.pictureUrl;
             });
         }
 
-
-        const scriptURL = 'https://script.google.com/macros/s/AKfycbwE74WWo7DY8G-igM-Doz_WFqRfWH0hTynQw2J01J9Kf49GvWNLsvV09pAumLeUd9Dg/exec'
-        const form = document.forms['google-sheet']
+        const scriptURL = 'https://script.google.com/macros/s/AKfycbwE74WWo7DY8G-igM-Doz_WFqRfWH0hTynQw2J01J9Kf49GvWNLsvV09pAumLeUd9Dg/exec';
+        const form = document.forms['google-sheet'];
 
         document.getElementById('submit').addEventListener('click', function (e) {
-    e.preventDefault();
+            e.preventDefault();
 
-    // ดึงค่าทั้งหมดจาก input
-    const name = document.getElementById('number1').value.trim();
-    const surname = document.getElementById('number2').value.trim();
-    const tel = document.getElementById('tel').value.trim();
-    const symptom = document.getElementById('number4').value.trim();
-    const date = document.getElementById('number5').value.trim();
-    const time = document.getElementById('number6').value.trim();
-    const confirmCheck = document.getElementById('visto').checked;
+            const name = document.getElementById('number1').value.trim();
+            const surname = document.getElementById('number2').value.trim();
+            const tel = document.getElementById('tel').value.trim();
+            const symptom = document.getElementById('number4').value.trim();
+            const date = document.getElementById('number5').value.trim();
+            const time = document.getElementById('number6').value.trim();
+            const confirmCheck = document.getElementById('visto').checked;
 
-    // ตรวจสอบความครบถ้วน
-    if (!name || !surname || !tel || !symptom || !date || !time || !confirmCheck) {
-        Swal.fire({
-            icon: 'warning',
-            title: 'กรุณากรอกข้อมูลให้ครบถ้วน',
-            text: 'โปรดตรวจสอบว่าทุกช่องรวมถึงการติ๊กยืนยันได้กรอกครบแล้ว',
+            if (!name || !surname || !tel || !symptom || !date || !time || !confirmCheck) {
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'ข้อมูลยังไม่ครบถ้วน',
+                    text: 'กรุณากรอกข้อมูล เลือกวัน-เวลา และติ๊กยืนยันให้ครบถ้วน',
+                    confirmButtonColor: '#0284c7'
+                });
+                return;
+            }
+
+            if (tel.length !== 10 || isNaN(tel)) {
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'เบอร์โทรไม่ถูกต้อง',
+                    text: 'กรุณาระบุเบอร์โทรศัพท์มือถือ 10 หลัก',
+                    confirmButtonColor: '#0284c7'
+                });
+                return;
+            }
+
+            Swal.fire({
+                title: 'ยืนยันนัดหมาย',
+                html: `
+                    <div class="text-start fs-6 lh-lg p-2" style="background:#f8fafc; border-radius:12px;">
+                        <p class="mb-1"><strong>ผู้ป่วย:</strong> คุณ${name} ${surname}</p>
+                        <p class="mb-1"><strong>เบอร์โทร:</strong> ${tel}</p>
+                        <p class="mb-1"><strong>อาการ:</strong> ${symptom}</p>
+                        <p class="mb-1"><strong>วันที่นัด:</strong> ${date}</p>
+                        <p class="mb-0 text-primary"><strong>เวลา:</strong> ${time} น.</p>
+                    </div>
+                `,
+                showCancelButton: true,
+                confirmButtonText: 'ยืนยันจองคิว',
+                cancelButtonText: 'แก้ไข',
+                confirmButtonColor: '#0284c7',
+                cancelButtonColor: '#94a3b8'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    document.getElementById('confirmSubmit').click();
+                }
+            });
         });
-        return;
-    }
-
-    // ตรวจสอบเบอร์โทรว่ามี 10 หลัก
-    if (tel.length !== 10 || isNaN(tel)) {
-        Swal.fire({
-            icon: 'warning',
-            title: 'เบอร์โทรไม่ถูกต้อง',
-            text: 'กรุณาระบุเบอร์โทร 10 หลักที่ถูกต้อง',
-        });
-        return;
-    }
-
-    // ถ้าครบทุกช่อง -> แสดง popup preview
-    Swal.fire({
-        title: 'ข้อมูลการจอง',
-        html: `
-            <p><strong>ชื่อ:</strong> ${name}</p>
-            <p><strong>นามสกุล:</strong> ${surname}</p>
-            <p><strong>เบอร์โทรติดต่อ:</strong> ${tel}</p>
-            <p><strong>อาการ:</strong> ${symptom}</p>
-            <p><strong>วันที่ต้องการนัด:</strong> ${date}</p>
-            <p><strong>เวลา:</strong> ${time} น.</p>
-        `,
-        showCancelButton: true,
-        confirmButtonText: 'บันทึกข้อมูล',
-        cancelButtonText: 'แก้ไขข้อมูล'
-    }).then((result) => {
-        if (result.isConfirmed) {
-            document.getElementById('confirmSubmit').click();
-        }
-    });
-});
-
 
         document.getElementById('confirmSubmit').addEventListener('click', function (e) {
             e.preventDefault();
 
             Swal.fire({
                 title: 'กำลังส่งข้อมูล...',
-                text: 'กรุณารอสักครู่',
+                text: 'ระบบกำลังบันทึกการนัดหมาย',
                 allowOutsideClick: false,
-                didOpen: () => {
-                    Swal.showLoading();
-                }
+                didOpen: () => { Swal.showLoading(); }
             });
 
             fetch(scriptURL, { method: 'POST', body: new FormData(form) })
                 .then(response => {
                     if (response.ok) {
-                        Swal.close();
                         Swal.fire({
                             icon: 'success',
                             title: 'จองคิวสำเร็จ!',
-                            text: 'กรุณามาก่อนเวลานัดอย่างน้อย 10 นาที ขอบคุณค่ะ',
-                            confirmButtonText: 'ตกลง'
+                            text: 'กรุณามาก่อนเวลานัดอย่างน้อย 10 นาที ขอบคุณครับ',
+                            confirmButtonColor: '#0284c7'
                         }).then(() => {
                             form.reset();
+                            document.getElementById('number6').value = '';
+                            document.getElementById('timeSlotsArea').innerHTML = '<div class="text-muted small py-2 w-100 text-center">กรุณาเลือกวันที่นัดหมายก่อน</div>';
+                            $('#submit').prop('disabled', true);
                         });
                     } else {
-                        throw new Error('Network response was not ok.');
+                        throw new Error('Network error');
                     }
                 })
                 .catch(error => {
                     console.error('Error:', error);
-                    Swal.close();
                     Swal.fire({
                         icon: 'error',
-                        title: 'เกิดข้อผิดพลาด!',
+                        title: 'เกิดข้อผิดพลาด',
                         text: 'ไม่สามารถบันทึกข้อมูลได้ กรุณาลองใหม่อีกครั้ง',
-                        confirmButtonText: 'ตกลง'
+                        confirmButtonColor: '#0284c7'
                     });
                 });
         });
@@ -274,113 +402,77 @@
         $(document).ready(function () {
             $('#submit').prop('disabled', true);
             $('#visto').click(function () {
-                if ($(this).is(':checked')) {
-                    $('#submit').prop('disabled', false);
-                } else {
-                    $('#submit').prop('disabled', true);
-                }
+                $('#submit').prop('disabled', !$(this).is(':checked'));
             });
         });
 
-        function validateForm() {
-            var telField = document.getElementById("tel");
-            var isValid = true;
+        document.addEventListener("DOMContentLoaded", function () {
+            const holidays = ["2026-04-13", "2026-04-14", "2026-04-15"];
 
-            if (telField.value.length !== 10 || isNaN(telField.value)) {
-                isValid = false;
-                $('#submit').prop('disabled', true);
+            flatpickr("#number5", {
+                dateFormat: "Y-m-d",
+                disable: holidays,
+                locale: {
+                    firstDayOfWeek: 0,
+                    weekdays: {
+                        shorthand: ['อา', 'จ', 'อ', 'พ', 'พฤ', 'ศ', 'ส'],
+                        longhand: ['อาทิตย์', 'จันทร์', 'อังคาร', 'พุธ', 'พฤหัสบดี', 'ศุกร์', 'เสาร์']
+                    },
+                    months: {
+                        shorthand: ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'],
+                        longhand: ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม']
+                    }
+                },
+                altInput: true,
+                altFormat: "j F Y",
+                minDate: "today",
+                onChange: function(selectedDates, dateStr) {
+                    renderTimeSlots(selectedDates[0]);
+                }
+            });
+
+            function renderTimeSlots(selectedDate) {
+                const timeContainer = document.getElementById("timeSlotsArea");
+                const hiddenTimeInput = document.getElementById("number6");
+                hiddenTimeInput.value = ''; 
+                timeContainer.innerHTML = '';
+
+                if (!selectedDate) return;
+
+                const day = selectedDate.getDay();
+                const times = [];
+
+                // ช่วงเช้า (เปิดทุกวัน)
+                for (let h = 9; h <= 12; h++) {
+                    for (let m = 0; m < 60; m += 15) {
+                        if (h === 12 && m > 0) break;
+                        times.push(`${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`);
+                    }
+                }
+
+                // ช่วงบ่าย (เฉพาะวันเสาร์)
+                if (day === 6) {
+                    for (let h = 13; h <= 16; h++) {
+                        for (let m = 0; m < 60; m += 15) {
+                            times.push(`${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`);
+                        }
+                    }
+                }
+
+                times.forEach(t => {
+                    const chip = document.createElement("div");
+                    chip.className = "time-chip";
+                    chip.textContent = t;
+                    chip.addEventListener("click", function () {
+                        document.querySelectorAll(".time-chip").forEach(c => c.classList.remove("active"));
+                        chip.classList.add("active");
+                        hiddenTimeInput.value = t;
+                    });
+                    timeContainer.appendChild(chip);
+                });
             }
-
-            var submitButton = document.getElementById("submit");
-            submitButton.disabled = !isValid;
-            return isValid;
-        }
+        });
     </script>
-
-    <script src="script.js" theme="blue" defer></script>
-    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.10.2/dist/umd/popper.min.js"
-        integrity="sha384-7+zCNj/IqJ95wo16oMtfsKbZ9ccEh31eOz1HGyDuCQ6wgnyJNSYdrPa03rtR1zdB"
-        crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.min.js"
-        integrity="sha384-QJHtvGhmr9XOIpI6YVutG+2QOK9T+ZnN4kzFN1RtK3zEFEIsxhlmWl5/YESvpZ13"
-        crossorigin="anonymous"></script>
-<!-- flatpickr JS -->
-<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
-<script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/th.js"></script>	
-    <script>
-  document.addEventListener("DOMContentLoaded", function () {
-    // รายการวันหยุดที่ต้องการบล็อก
-    const holidays = ["2025-04-14", "2025-04-15", "2025-04-16"];
-
-    flatpickr("#number5", {
-    dateFormat: "Y-m-d", // หรือ "d/m/Y" ก็ได้
-    disable: holidays, // บล็อกวันที่ไม่ให้เลือก
-    locale: {
-        firstDayOfWeek: 0, // ตั้งให้เริ่มจากวันอาทิตย์
-        weekdays: {
-            shorthand: ['อา', 'จ', 'อ', 'พ', 'พฤ', 'ศ', 'ส'],
-            longhand: ['อาทิตย์', 'จันทร์', 'อังคาร', 'พุธ', 'พฤหัสบดี', 'ศุกร์', 'เสาร์']
-        },
-        months: {
-            shorthand: ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'],
-            longhand: ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม']
-        }
-    },
-    altInput: true, // ให้แสดงผลเป็นแบบอื่น
-    altFormat: " j F Y", // ผู้ใช้จะเป็นรูปแบบนี้คือ วันที่ ชื่อเดือน ปีคศ
-    minDate: "today" // ตั้งค่าวันที่เริ่มต้นเป็นวันนี้
-});
-  });
-</script>
-<script>
-  document.addEventListener("DOMContentLoaded", function () {
-    const timeSelect = document.getElementById("number6");
-    const dateInput = document.getElementById("number5"); // ช่องวันที่
-
-    dateInput.addEventListener("change", function () {
-      const selectedDate = new Date(this.value);
-      const day = selectedDate.getDay(); // 6 = เสาร์
-
-      timeSelect.innerHTML = '<option value="" disabled selected>เลือกเวลา</option>';
-
-      const times = [];
-
-      // เพิ่มเวลาช่วงเช้าทุกวัน
-      for (let h = 9; h <= 12; h++) {
-        for (let m = 0; m < 60; m += 15) {
-          if (h === 12 && m > 0) break;
-          times.push(`${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`);
-        }
-      }
-
-      // เพิ่มช่วงบ่ายถ้าเป็นวันเสาร์ (day === 6)
-      if (day === 6) {
-        for (let h = 13; h <= 16; h++) {
-          for (let m = 0; m < 60; m += 15) {
-            times.push(`${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')} (เฉพาะวันเสาร์)`);
-          }
-        }
-      }
-
-      // เติม options ลง select
-      times.forEach(time => {
-        const opt = document.createElement("option");
-        opt.value = time.split(" ")[0]; // เอาเฉพาะเวลาไปเก็บ
-        opt.textContent = time;
-        timeSelect.appendChild(opt);
-      });
-    });
-  });
-</script>
-
-    <!-- โค้ดอื่นในเว็บของคุณ -->
-
-<!-- วางโค้ด popup ที่นี่ -->
- 
-</body>
-</html>
-
-
 </body>
 
 </html>
